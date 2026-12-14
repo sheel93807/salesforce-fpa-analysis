@@ -33,11 +33,11 @@ The hidden Data Validation page is retained for technical review.
 
 ### Dashboard preview
 
-*The complete project package, including dashboard previews, is prepared for upload.*
+![Executive Overview](screenshots/01_Executive_Overview.png)
 
+[Revenue & Profitability](screenshots/02_Revenue_Profitability.png) · [Financial Position](screenshots/03_Balance_Sheet_Liquidity.png) · [Cash Flow](screenshots/04_Cash_Flow_Capital_Allocation.png) · [Forecast & Scenarios](screenshots/05_Forecast_Scenario_Analysis.png)
 
-
-Previews are captured from the development review; the Financial Position preview uses FY2024, and the Revenue & Profitability preview predates the final neutral reference-label color adjustment.
+Final previews show FY2026 historical results and the Base FY2029 forecast.
 
 ## Scenario assumptions
 
@@ -58,17 +58,18 @@ The model compounds revenue annually from FY2026 and adjusts operating margin by
 - `notebooks/` — extraction, transformation, reconciliation and forecasting notebook.
 - `powerbi/` — interactive PBIX and report theme.
 - `screenshots/` — report-page previews captured during final review.
+- `DATA_DICTIONARY.md` — dataset grain, field groups and calculation conventions.
 
 ## Reproduce the analysis
 
 1. Download or clone the repository and open a terminal in its root.
 2. Run `python -m pip install -r requirements.txt`.
 3. Launch `jupyter notebook` and run `notebooks/01_Salesforce_Data_Inspection.ipynb` from top to bottom. This regenerates the four CSVs in `data/processed/`.
-4. Open `powerbi/Salesforce_FPA.pbix` using Power BI Desktop. The existing imported report can be viewed without refreshing. For refresh, use **Home > Transform data > Data source settings > Change Source** to point each of the four CSV sources at the local `data/processed/` directory. Apply changes and refresh; verify all five analytical pages and the nine scenario selections.
+4. Open `powerbi/Salesforce_FPA.pbix` using Power BI Desktop. The existing imported report can be viewed without refreshing. For refresh, open **Home > Transform data > Edit parameters** (or **Transform data > Manage Parameters** in Power Query). Set `DataFolderPath` to the absolute path of your local `data/processed/` directory, without a trailing separator. Apply changes and refresh. All four CSV queries use this shared parameter. Power BI Desktop requires Windows.
 
 ## Data quality and limitations
 
-The original notebook implements 18 historical statement reconciliations, 29 cross-filing comparisons and 36 forecast arithmetic checks. During packaging, the 18 reconciliations and 36 forecast checks were rerun against the supplied CSVs, and regenerated KPI, forecast and assumptions tables matched their original exports. The full workbook extraction and cross-filing comparison were not rerun because `xlrd` was unavailable in the packaging environment. The PBIX is unchanged and has not been refreshed outside the author's machine. FY2024 YoY comparisons are unavailable because FY2023 is outside the dataset; the waterfall may display an empty zero total for FY2024. Forecasts use the FY2026 annual baseline and do not incorporate subsequent quarterly releases. The FY2025 accession was added to 29 source metadata rows without changing any financial amounts.
+The notebook was run from a fresh kernel in the final project directory on the author’s machine. All 83 financial checks passed: 18 historical reconciliations (including the FY2024 balance sheet), 29 cross-filing comparisons and 36 forecast arithmetic checks. The regenerated dataset contains 231 financial facts with no duplicate records or missing financial values. All four CSVs were regenerated and the parameterized Power BI report was refreshed on the author’s machine. Refresh on a separate computer has not been tested. FY2024 YoY comparisons are unavailable because FY2023 is outside the dataset; the waterfall may display an empty zero total for FY2024. Forecasts use the FY2026 annual baseline and do not incorporate subsequent quarterly releases. The FY2024 balance-sheet facts retain FY2025 filing provenance.
 
 ## Sources
 

@@ -1,0 +1,4 @@
+scenario,revenue_growth,gross_margin,operating_margin_expansion,free_cash_flow_margin
+Bear,0.05,0.76,-0.005,0.3
+Base,0.09,0.78,0.01,0.35
+Bull,0.13,0.8,0.015,0.38

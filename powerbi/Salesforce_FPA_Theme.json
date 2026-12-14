@@ -1,0 +1,10 @@
+{
+  "name": "Salesforce FP&A",
+  "dataColors": ["#0176D3", "#10283E", "#8BBFE5", "#0D9488", "#16805B", "#D97706", "#DC2626", "#64748B"],
+  "background": "#F0F4F8",
+  "foreground": "#10283E",
+  "tableAccent": "#0176D3",
+  "good": "#16805B",
+  "neutral": "#64748B",
+  "bad": "#DC2626"
+}
