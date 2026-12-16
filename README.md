@@ -1,6 +1,8 @@
-# Salesforce Financial Planning & Analysis
+# Salesforce FP&A | Financial Performance & Scenario Forecasting
 
-**Business question:** Is Salesforce translating revenue growth into sustainable profitability and cash generation, and how sensitive is future performance to different assumptions?
+**Tech stack:** Python (Pandas, NumPy) · Power BI · DAX
+
+Finance teams need to understand whether revenue growth translates into profitability and cash generation. This project analyzes FY2024–FY2026 SEC 10-K financial statements and models three illustrative scenarios through FY2029. **Operating income increased 66.3% against 19.1% revenue growth, while FY2026 working capital fell to negative $8.90B.**
 
 **Audience:** FP&A analysts, finance leadership and business intelligence teams.
 
@@ -30,7 +32,9 @@
 
 ## Project files
 
-[Technical methodology and setup](METHODOLOGY.md) · [Data dictionary](DATA_DICTIONARY.md) · [Python notebook](notebooks/01_Salesforce_Data_Inspection.ipynb) · [Power BI report](powerbi/Salesforce_FPA.pbix) · [SEC source notes](data/raw/SOURCES.md)
+[Technical methodology and setup](METHODOLOGY.md) · [Data dictionary](DATA_DICTIONARY.md) · [Python notebook](notebooks/01_Salesforce_Data_Inspection.ipynb) · [Power BI report](powerbi/Salesforce_FPA.pbix) · [SEC source notes](data/raw/SOURCES.md) · [Python requirements](requirements.txt)
+
+**Next analysis:** Examine subsequent filings to update scenario assumptions and investigate the composition of operating expense changes and short-term obligations.
 
 ## Limitations
 
